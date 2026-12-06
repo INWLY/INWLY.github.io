@@ -1,15 +1,19 @@
-document.querySelectorAll("[data-copy]").forEach((button) => {
-    if (!navigator.clipboard || !window.isSecureContext) return;
+const copyStatus = document.querySelector(".copy-status");
+let copyStatusTimer;
 
-    const status = document.querySelector(".copy-status");
-    button.hidden = false;
+document.querySelectorAll("[data-copy]").forEach((button) => {
     button.addEventListener("click", async () => {
-        status.textContent = "";
+        clearTimeout(copyStatusTimer);
+        copyStatus.textContent = "";
         try {
             await navigator.clipboard.writeText(button.dataset.copy);
-            status.textContent = button.dataset.label + " copied.";
+            copyStatus.textContent = button.dataset.label + " copied.";
         } catch {
-            status.textContent = "Copy unavailable.";
+            copyStatus.textContent = "Copy unavailable.";
         }
+        clearTimeout(copyStatusTimer);
+        copyStatusTimer = setTimeout(() => {
+            copyStatus.textContent = "";
+        }, 2000);
     });
 });
