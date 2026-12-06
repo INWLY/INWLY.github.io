@@ -440,6 +440,98 @@ a:hover {
     margin: 3px 0 0;
 }
 
+.personal-interests {
+    color: var(--text);
+    margin: 0 0 20px;
+}
+
+.photo-wall {
+    display: grid;
+    gap: 18px 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.photo-wall figure,
+.photo-viewer figure {
+    margin: 0;
+}
+
+.photo-tile {
+    aspect-ratio: 4 / 3;
+    background: var(--wash);
+    border-radius: 6px;
+    display: block;
+    overflow: hidden;
+}
+
+.photo-tile img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
+.photo-wall figcaption {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+.photo-viewer {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--ink);
+    max-height: calc(100% - 24px);
+    max-width: min(1000px, calc(100% - 24px));
+    padding: 12px;
+    width: 100%;
+}
+
+.photo-viewer::backdrop {
+    background: rgba(20, 28, 34, 0.78);
+}
+
+.photo-viewer-toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.photo-viewer-toolbar form {
+    margin-inline-start: auto;
+}
+
+.photo-viewer-toolbar button {
+    background: var(--wash);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--link);
+    cursor: pointer;
+    font: 600 21px / 1 var(--body);
+    height: 38px;
+    width: 44px;
+}
+
+.photo-viewer-toolbar button:hover {
+    background: #dfeef8;
+}
+
+.photo-viewer img {
+    display: block;
+    height: min(70vh, 680px);
+    object-fit: contain;
+    width: 100%;
+}
+
+.photo-viewer figcaption {
+    margin-top: 8px;
+    text-align: center;
+}
+
 .academic-blog {
     padding-block: 48px;
 }
@@ -548,5 +640,10 @@ a:hover {
 
     .paper-figure {
         justify-items: start;
+    }
+
+    .photo-wall {
+        gap: 14px 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

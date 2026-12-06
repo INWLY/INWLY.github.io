@@ -9,7 +9,7 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
             <div class="intro-bio">
                 <p class="intro-affiliation">IIP-HCI Lab <span aria-hidden="true">/</span> Anhui University</p>
                 <h1 id="profile-name">{{ site.author_name }} <span lang="zh-Hans">{{ site.author_name_zh }}</span></h1>
-                <p>I am a <strong>Ph.D. student</strong> at Anhui University. My research focuses on <strong>brain-computer interfaces</strong> and <strong>EEG signal processing</strong>, with an emphasis on decoding EEG signals in text space.</p>
+                <p>I am a <strong>Ph.D. student</strong> at the <strong>IIP-HCI Lab</strong>, Anhui University. My research focuses on <strong>brain-computer interfaces</strong> and <strong>EEG signal processing</strong>, with an emphasis on decoding EEG signals in text space.</p>
                 <p>My earlier research focused on restoring degraded images of ancient Chinese characters while preserving fine stroke details.</p>
             </div>
 
@@ -99,5 +99,37 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
         </ul>
     </section>
     {% endif %}
+
+    <section class="academic-width academic-section" id="interests" aria-labelledby="interests-heading">
+        <h2 id="interests-heading">Outside the Lab</h2>
+        <p class="personal-interests">I enjoy photography, practicing Chinese calligraphy, running, and watching a lot of anime.</p>
+
+        <ul class="photo-wall" aria-label="Photo wall">
+            {% for photo in site.data.photo_wall %}
+            <li>
+                <figure>
+                    <a class="photo-tile" href="{{ '/img/photo-wall/' | append: photo.image | append: '.webp' | relative_url }}" data-photo data-caption="{{ photo.caption | escape }}">
+                        <img src="{{ '/img/photo-wall/' | append: photo.image | append: '-preview.webp' | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>{{ photo.caption | escape }}</figcaption>
+                </figure>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <dialog class="photo-viewer" aria-label="Photo viewer">
+            <header class="photo-viewer-toolbar">
+                <button type="button" data-photo-previous aria-label="Previous photo" title="Previous photo">&larr;</button>
+                <button type="button" data-photo-next aria-label="Next photo" title="Next photo">&rarr;</button>
+                <form method="dialog">
+                    <button type="submit" aria-label="Close photo viewer" title="Close photo viewer" autofocus>&times;</button>
+                </form>
+            </header>
+            <figure>
+                <img alt="">
+                <figcaption aria-live="polite"></figcaption>
+            </figure>
+        </dialog>
+    </section>
 </main>
-<script src="{{ '/js/academic-home.js?v=2' | relative_url }}" defer></script>
+<script src="{{ '/js/academic-home.js?v=3' | relative_url }}" defer></script>
