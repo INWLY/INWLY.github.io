@@ -23,7 +23,6 @@ const photoViewer = document.querySelector(".photo-viewer");
 if (photoViewer && typeof photoViewer.showModal === "function") {
     const photos = Array.from(document.querySelectorAll("[data-photo]"));
     const image = photoViewer.querySelector("img");
-    const caption = photoViewer.querySelector("figcaption");
     let currentPhoto = 0;
 
     function showPhoto(index) {
@@ -31,7 +30,6 @@ if (photoViewer && typeof photoViewer.showModal === "function") {
         const photo = photos[currentPhoto];
         image.alt = photo.querySelector("img").alt;
         image.src = photo.href;
-        caption.textContent = photo.dataset.caption;
     }
 
     photos.forEach((photo, index) => {

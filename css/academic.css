@@ -164,10 +164,14 @@ a:hover {
 
 .intro-portrait {
     aspect-ratio: 1;
+    background: #fcfdfe;
+    border: 1px solid var(--line);
     border-radius: 8px;
+    box-shadow: 0 1px 2px rgb(27 44 60 / 7%), 0 4px 12px rgb(27 44 60 / 9%);
     display: block;
     height: auto;
     object-fit: contain;
+    padding: 4px;
     width: 100%;
 }
 
@@ -463,10 +467,6 @@ a:hover {
     padding: var(--inset) 0 0;
 }
 
-.photo-viewer figure {
-    margin: 0;
-}
-
 .photo-tile {
     background: #fff;
     border: 4px solid #fff;
@@ -540,11 +540,6 @@ a:hover {
     height: min(70vh, 680px);
     object-fit: contain;
     width: 100%;
-}
-
-.photo-viewer figcaption {
-    margin-top: 8px;
-    text-align: center;
 }
 
 .academic-blog {

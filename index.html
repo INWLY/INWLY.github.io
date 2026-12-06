@@ -110,7 +110,7 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
                 {% for photo in column.photos %}
                 {% assign photo_path = '/img/photo-wall/' | append: photo.image | relative_url %}
                 <li class="photo-tile" style="--turn: {{ photo.turn }}deg; --photo-width: {{ photo.width }}px; --offset: {{ photo.offset | default: 0 }}px">
-                    <a href="{{ photo_path }}.webp" data-photo data-caption="{{ photo.caption | default: photo.alt | escape }}">
+                    <a href="{{ photo_path }}.webp" data-photo>
                         <img src="{{ photo_path }}-preview.webp" width="{{ photo.preview_width }}" height="{{ photo.preview_height }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
                     </a>
                 </li>
@@ -127,11 +127,8 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
                     <button type="submit" aria-label="Close photo viewer" title="Close photo viewer" autofocus>&times;</button>
                 </form>
             </header>
-            <figure>
-                <img alt="">
-                <figcaption aria-live="polite"></figcaption>
-            </figure>
+            <img alt="">
         </dialog>
     </section>
 </main>
-<script src="{{ '/js/academic-home.js?v=3' | relative_url }}" defer></script>
+<script src="{{ '/js/academic-home.js?v=4' | relative_url }}" defer></script>

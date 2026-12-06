@@ -1,8 +1,7 @@
 - inset: 12
   photos:
     - image: your-name
-      caption: Your Name. (anime)
-      alt: A comet trails across the evening sky
+      alt: A comet trails across the evening sky in Your Name
       width: 170
       turn: -5
       preview_width: 360
@@ -38,8 +37,7 @@
       preview_width: 360
       preview_height: 360
     - image: eighty-six
-      caption: 86 Eighty-Six (anime)
-      alt: Characters silhouetted against clouds
+      alt: Characters from 86 Eighty-Six silhouetted against clouds
       width: 167
       turn: 2
       preview_width: 360
