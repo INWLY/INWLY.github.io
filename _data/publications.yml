@@ -1,0 +1,22 @@
+- title: "LWTformer: A Detail-Aware, Learnable Wavelet-Transformer for Ancient Chinese Character Image Restoration"
+  venue: CVPR Findings 2026
+  authors: [Wentao Ruan, Xinhui Li, Zhan Cheng, Cunhang Fan, Libao Tian, Zhao Lv]
+  summary: LWTformer restores degraded ancient Chinese character images with learnable wavelet downsampling, spatial-enhanced attention, and wavelet-aware refinement for clearer stroke details.
+  url: https://openaccess.thecvf.com/content/CVPR2026F/papers/Ruan_LWTformer_A_Detail-Aware_Learnable_Wavelet-Transformer_for_Ancient_Chinese_Character_Image_CVPRF_2026_paper.pdf
+  code: https://github.com/INWLY/LWTformer
+  figure:
+    path: /img/publications/lwtformer-architecture.png
+    width: 1200
+    height: 558
+    alt: LWTformer model architecture for ancient Chinese character image restoration
+
+- title: "Ancient Chinese Character Image Restoration: Present Investigations and Future Perspective"
+  venue: Intelligent Computing 2026
+  authors: [Zhao Lv, Wentao Ruan, Xinhui Li]
+  summary: A perspective on ancient Chinese character restoration that moves beyond pixel-level repair, emphasizing human-technology synergy, historical authenticity, multimodal datasets, and interdisciplinary collaboration with digital humanities.
+  url: https://spj.science.org/doi/10.34133/icomputing.1195
+  figure:
+    path: /img/publications/icomputing-character-restoration-perspective.png
+    width: 1320
+    height: 782
+    alt: Conceptual framework for authentic ancient Chinese character image restoration

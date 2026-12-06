@@ -1,0 +1,9 @@
+{% if site.service-worker %}
+<script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('{{ "/sw.js" | relative_url }}').catch(function (error) {
+            console.warn('Service worker registration failed', error);
+        });
+    }
+</script>
+{% endif %}

@@ -1,25 +1,25 @@
 ---
-layout: page
+layout: academic
 title: "Blog"
 description: "Notes and logs."
-hide-sidebar: true
-hide-sidebar-profile: true
+permalink: /blog/
 ---
 
-<div class="blog-page postlist-container">
-    <div class="note-list">
+<main class="academic-width academic-blog" id="main-content">
+    <h1>Blog</h1>
+    {% if site.posts.size > 0 %}
+    <ul class="writing-list">
         {% for post in site.posts %}
-        <article class="note-item">
-            <a href="{{ post.url | prepend: site.baseurl }}">
-                <h3>{{ post.title }}</h3>
-                {% if post.subtitle %}
-                <p>{{ post.subtitle }}</p>
-                {% else %}
-                <p>{{ post.content | strip_html | truncate:180 }}</p>
-                {% endif %}
-            </a>
-            <time>{{ post.date | date: "%B %-d, %Y" }}</time>
-        </article>
+        <li>
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+            <div>
+                <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+                {% if post.subtitle %}<p>{{ post.subtitle | escape }}</p>{% endif %}
+            </div>
+        </li>
         {% endfor %}
-    </div>
-</div>
+    </ul>
+    {% else %}
+    <p>No posts yet.</p>
+    {% endif %}
+</main>

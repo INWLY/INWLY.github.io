@@ -1,237 +1,103 @@
 ---
-layout: page
-description: "Wentao Ruan | Ph.D. Student at IIP-HCI Lab, Anhui University"
-hide-header: true
-hide-sidebar: true
-hide-sidebar-profile: true
-profile-motion: true
+layout: academic
+description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
 ---
 
-<main class="profile-page profile-shell" data-profile-motion>
-    <aside class="profile-rail" aria-label="Profile summary">
-        <div class="profile-rail-inner">
-            <a class="profile-avatar-link reveal-item" href="#about" aria-label="About Wentao Ruan">
-                <img src="{{ site.sidebar-avatar }}" alt="Wentao Ruan" class="profile-avatar">
-            </a>
-            <div class="profile-identity reveal-item">
-                <h1>INWLY</h1>
-                <p>Wentao Ruan</p>
-                <p class="profile-cn-name">阮文涛</p>
-                <span>IIP-HCI Lab, Anhui University</span>
+<main id="main-content">
+    <section class="home-intro" id="about" aria-labelledby="profile-name">
+        <div class="academic-width intro-grid">
+            <div class="intro-bio">
+                <p class="intro-affiliation">IIP-HCI Lab <span aria-hidden="true">/</span> Anhui University</p>
+                <h1 id="profile-name">{{ site.author_name }} <span lang="zh-Hans">{{ site.author_name_zh }}</span></h1>
+                <p>I am a <strong>Ph.D. student</strong> at Anhui University. My research focuses on <strong>brain-computer interfaces</strong> and <strong>EEG signal processing</strong>, with an emphasis on decoding EEG signals in text space.</p>
+                <p>My earlier research focused on restoring degraded images of ancient Chinese characters while preserving fine stroke details.</p>
+
+                <div id="contact" class="intro-contacts" aria-label="Contact links">
+                    <div class="contact-email">
+                        <a class="contact-link" href="mailto:{{ site.email }}">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                            {{ site.email }}
+                        </a>
+                        <button class="copy-icon" type="button" data-copy="{{ site.email }}" data-label="Email address" aria-label="Copy email address" title="Copy email address" hidden>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                        </button>
+                    </div>
+                    <span class="contact-link">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a6.5 5 0 1 0-12 2.7L4 16l3.2-1.4c.8.3 1.7.4 2.8.4"></path><path d="M21 14.5a5.5 4.5 0 1 0-3.3 4.1L21 20l-.9-2.6a4 4 0 0 0 .9-2.9Z"></path></svg>
+                        WeChat <span class="contact-value">{{ site.wechat_username }}</span>
+                        <button class="copy-icon" type="button" data-copy="{{ site.wechat_username }}" data-label="WeChat ID" aria-label="Copy WeChat ID" title="Copy WeChat ID" hidden>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+                        </button>
+                    </span>
+                    <a class="contact-link" href="https://github.com/{{ site.github_username }}">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid-icon" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.45-1.11-1.45-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.9-1.3 2.74-1.03 2.74-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.73c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
+                        GitHub
+                    </a>
+                    <span class="copy-status" role="status"></span>
+                </div>
             </div>
-            <div class="profile-contact-list reveal-item" aria-label="Contact links">
-                <button class="profile-contact copy-contact" type="button" data-copy="{{ site.email }}" aria-label="Copy email address">
-                    <span class="contact-mark" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" focusable="false">
-                            <path d="M4.75 6.75h14.5v10.5H4.75z"></path>
-                            <path d="m5.5 7.5 6.5 5.25L18.5 7.5"></path>
-                        </svg>
-                    </span>
-                    <span class="contact-label">Email</span>
-                    <strong>{{ site.email }}</strong>
-                    <em>Copy</em>
-                </button>
-                <button class="profile-contact copy-contact" type="button" data-copy="{{ site.wechat_username }}" aria-label="Copy WeChat ID">
-                    <span class="contact-mark" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" focusable="false">
-                            <path d="M10.25 7.25c-3.45 0-6.25 2.18-6.25 4.88 0 1.47.84 2.79 2.16 3.68l-.44 1.74 2.03-.98c.75.28 1.59.44 2.5.44 3.45 0 6.25-2.18 6.25-4.88s-2.8-4.88-6.25-4.88Z"></path>
-                            <path d="M14.8 10.35c2.89.28 5.2 2.15 5.2 4.44 0 1.25-.68 2.38-1.78 3.17l.36 1.42-1.69-.82c-.64.22-1.35.34-2.09.34-1.84 0-3.46-.72-4.43-1.82"></path>
-                        </svg>
-                    </span>
-                    <span class="contact-label">WeChat</span>
-                    <strong>{{ site.wechat_username }}</strong>
-                    <em>Copy</em>
-                </button>
-                <a class="profile-contact" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener" aria-label="Open GitHub profile">
-                    <span class="contact-mark contact-mark-github" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" focusable="false">
-                            <path d="M12 3.75a8.25 8.25 0 0 0-2.61 16.08c.41.08.56-.18.56-.4v-1.4c-2.28.5-2.76-1.1-2.76-1.1-.37-.94-.91-1.19-.91-1.19-.75-.51.06-.5.06-.5.82.06 1.25.85 1.25.85.74 1.25 1.92.89 2.39.68.07-.53.29-.89.52-1.1-1.82-.21-3.73-.91-3.73-4.04 0-.89.32-1.62.84-2.2-.08-.2-.36-1.04.08-2.16 0 0 .68-.22 2.25.84A7.73 7.73 0 0 1 12 6.33c.7 0 1.39.09 2.05.28 1.56-1.06 2.24-.84 2.24-.84.45 1.12.17 1.96.08 2.16.52.58.84 1.31.84 2.2 0 3.14-1.92 3.83-3.75 4.03.3.26.56.76.56 1.53v2.27c0 .22.15.48.57.4A8.25 8.25 0 0 0 12 3.75Z"></path>
-                        </svg>
-                    </span>
-                    <span class="contact-label">GitHub</span>
-                    <strong>github.com/{{ site.github_username }}</strong>
-                    <em>Open</em>
-                </a>
-            </div>
-            <p class="profile-copy-status" aria-live="polite"></p>
-            <nav class="profile-nav reveal-item" aria-label="Homepage sections">
-                <a href="#about">About</a>
-                <a href="#directions">Directions</a>
-                <a href="#publications">Papers</a>
-                <a href="#notes">Notes</a>
-                <a href="#contact">Contact</a>
-            </nav>
+
+            <img class="intro-portrait" src="{{ '/img/photo.png' | relative_url }}" width="1200" height="1200" alt="INWLY's profile avatar">
         </div>
-    </aside>
+    </section>
 
-    <div class="profile-content">
-        <section class="profile-section profile-about" id="about">
+    <section class="academic-width academic-section" id="directions" aria-labelledby="research-heading">
+        <h2 id="research-heading">Research Interests</h2>
+        <dl class="research-interests">
             <div>
-                <p class="eyebrow reveal-item">About</p>
-                <h2 class="line-reveal">Hi, I am Wentao Ruan, also known as INWLY.</h2>
+                <dt>EEG-to-text decoding</dt>
+                <dd>Connecting neural activity to interpretable language representations for brain-computer interfaces.</dd>
             </div>
-            <div class="about-copy">
-                <p class="reveal-item">
-                    I am a <strong>Ph.D. student</strong> at the IIP-HCI Lab, Anhui University. My research focuses on
-                    brain-computer interfaces and EEG signal processing, mainly exploring decoding in
-                    the text space. In my earlier research, I worked on ancient Chinese character image
-                    restoration, including detail-aware
-                    restoration methods for degraded historical character images.
+            <div>
+                <dt>EEG signal processing</dt>
+                <dd>Learning robust representations from noisy, time-varying EEG signals and building tools for reproducible analysis.</dd>
+            </div>
+        </dl>
+    </section>
+
+    <section class="academic-width academic-section" id="publications" aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Publications</h2>
+        {% for paper in site.data.publications %}
+        <article class="paper">
+            <p class="paper-venue">{{ paper.venue | escape }}</p>
+            {% if paper.figure %}
+            {% assign figure_url = paper.figure.path | relative_url %}
+            <a class="paper-figure" href="{{ figure_url }}" aria-label="View full figure for {{ paper.title | escape }}">
+                <img src="{{ figure_url }}" width="{{ paper.figure.width }}" height="{{ paper.figure.height }}" alt="{{ paper.figure.alt | escape }}" loading="lazy" decoding="async">
+            </a>
+            {% endif %}
+            <div class="paper-copy">
+                <h3><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
+                <p class="paper-authors">
+                    {% for author in paper.authors -%}
+                        {% if author == site.author_name %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}
+                    {%- endfor %}
                 </p>
-                <div class="profile-meta reveal-item">
-                    <span>Anhui University</span>
-                    <span>IIP-HCI Lab</span>
-                    <span>Brain-Computer Interface</span>
-                    <span>EEG Signal Processing</span>
-                    <span>Ancient Character Restoration</span>
-                </div>
+                <p class="paper-summary">{{ paper.summary | escape }}</p>
+                <ul class="paper-links" aria-label="Publication links">
+                    <li><a href="{{ paper.url }}">Paper</a></li>
+                    {% if paper.code %}<li><a href="{{ paper.code }}">Code</a></li>{% endif %}
+                </ul>
             </div>
-        </section>
+        </article>
+        {% endfor %}
+    </section>
 
-        <section class="profile-section" id="directions">
-            <div class="section-heading split-heading">
-                <div>
-                    <p class="eyebrow reveal-item">Current directions</p>
-                    <h2 class="line-reveal">Research interests and experiments</h2>
-                </div>
-                <a class="section-link reveal-item" href="{{ site.baseurl }}/blog/">Browse blog</a>
-            </div>
-            <div class="work-list">
-                <article class="work-item reveal-item">
-                    <span class="work-index">01</span>
-                    <div class="work-content">
-                        <span class="work-tag">Brain-computer interface</span>
-                        <h3>Neural intent understanding</h3>
-                        <p>Exploring EEG-based decoding workflows that connect neural signals with interpretable user intent.</p>
-                        <div class="work-meta">
-                            <span>BCI</span>
-                            <span>EEG</span>
-                            <span>Intent decoding</span>
-                        </div>
-                    </div>
-                </article>
-                <article class="work-item reveal-item">
-                    <span class="work-index">02</span>
-                    <div class="work-content">
-                        <span class="work-tag">Signal processing</span>
-                        <h3>Robust EEG representation</h3>
-                        <p>Studying preprocessing, representation learning, and analysis methods for noisy and time-varying EEG signals.</p>
-                        <div class="work-meta">
-                            <span>Representation learning</span>
-                            <span>Time series</span>
-                            <span>Noise robustness</span>
-                        </div>
-                    </div>
-                </article>
-                <article class="work-item reveal-item">
-                    <span class="work-index">03</span>
-                    <div class="work-content">
-                        <span class="work-tag">Research systems</span>
-                        <h3>Tools for neural data research</h3>
-                        <p>Building small, practical tools for experiments, visualization, and reproducible analysis around neural data.</p>
-                        <div class="work-meta">
-                            <span>Visualization</span>
-                            <span>Experiment tooling</span>
-                            <span>Reproducibility</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="profile-section publications-section" id="publications">
-            <div class="publications-heading reveal-item">
-                <h2>Publications</h2>
-            </div>
-            <article class="publication-item reveal-item">
-                <div class="publication-visual">
-                    <p class="publication-venue">CVPR Findings 2026</p>
-                    <a class="publication-thumb" href="https://github.com/INWLY/LWTformer" target="_blank" rel="noopener" aria-label="Open LWTformer project">
-                        <img src="{{ site.baseurl }}/img/publications/lwtformer-architecture.png" alt="LWTformer model architecture for ancient Chinese character image restoration">
-                    </a>
-                </div>
-                <div class="publication-copy">
-                    <h3>LWTformer: A Detail-Aware, Learnable Wavelet-Transformer for Ancient Chinese Character Image Restoration</h3>
-                    <p class="publication-authors">
-                        <strong>Wentao Ruan</strong>, Xinhui Li, Zhan Cheng, Cunhang Fan, Libao Tian, Zhao Lv
-                    </p>
-                    <p class="publication-desc">
-                        LWTformer restores degraded ancient Chinese character images with learnable wavelet downsampling,
-                        spatial-enhanced attention, and wavelet-aware refinement for clearer stroke details.
-                    </p>
-                    <p class="publication-links">
-                        <a href="https://github.com/INWLY/LWTformer" target="_blank" rel="noopener">[Code]</a>
-                        <a href="https://openaccess.thecvf.com/content/CVPR2026F/papers/Ruan_LWTformer_A_Detail-Aware_Learnable_Wavelet-Transformer_for_Ancient_Chinese_Character_Image_CVPRF_2026_paper.pdf" target="_blank" rel="noopener">[Paper]</a>
-                        are available.
-                    </p>
-                </div>
-            </article>
-            <article class="publication-item reveal-item">
-                <div class="publication-visual">
-                    <p class="publication-venue">Intelligent Computing 2026</p>
-                    <a class="publication-thumb" href="https://spj.science.org/doi/10.34133/icomputing.1195" target="_blank" rel="noopener" aria-label="Open Intelligent Computing paper">
-                        <img src="{{ site.baseurl }}/img/publications/icomputing-character-restoration-perspective.png" alt="Conceptual framework for authentic ancient Chinese character image restoration">
-                    </a>
-                </div>
-                <div class="publication-copy">
-                    <h3>Ancient Chinese Character Image Restoration: Present Investigations and Future Perspective</h3>
-                    <p class="publication-authors">
-                        Zhao Lv, <strong>Wentao Ruan</strong>, Xinhui Li
-                    </p>
-                    <p class="publication-desc">
-                        A perspective on ancient Chinese character restoration that moves beyond pixel-level repair,
-                        emphasizing human-technology synergy, historical authenticity, multimodal datasets, and
-                        interdisciplinary collaboration with digital humanities.
-                    </p>
-                    <p class="publication-links">
-                        <a href="https://spj.science.org/doi/10.34133/icomputing.1195" target="_blank" rel="noopener">[Paper]</a>
-                        is available.
-                    </p>
-                </div>
-            </article>
-        </section>
-
-        <section class="profile-section profile-band reveal-item" id="notes">
-            <div>
-                <p class="eyebrow">Build log</p>
-                <h2>Research notes, code notes, and small experiments.</h2>
-            </div>
-            <p>
-                This site is becoming a home for things I learn while moving between papers,
-                datasets, code, and product-like prototypes.
-            </p>
-        </section>
-
-        <section class="profile-section">
-            <div class="section-heading">
-                <p class="eyebrow reveal-item">Recent writing</p>
-                <h2 class="line-reveal">Latest notes</h2>
-            </div>
-            <div class="note-list">
-                {% for post in site.posts limit:3 %}
-                <article class="note-item reveal-item">
-                    <a href="{{ post.url | prepend: site.baseurl }}">
-                        <h3>{{ post.title }}</h3>
-                        {% if post.subtitle %}
-                        <p>{{ post.subtitle }}</p>
-                        {% else %}
-                        <p>{{ post.content | strip_html | truncate:160 }}</p>
-                        {% endif %}
-                    </a>
-                    <time>{{ post.date | date: "%B %-d, %Y" }}</time>
-                </article>
-                {% endfor %}
-            </div>
-        </section>
-
-        <section class="profile-section profile-contact-section" id="contact">
-            <p class="eyebrow reveal-item">Contact</p>
-            <h2 class="line-reveal">Open to research conversations, practical systems, and small useful tools.</h2>
-            <div class="contact-actions reveal-item">
-                <button class="profile-button copy-contact" type="button" data-copy="{{ site.email }}">Copy email</button>
-                <button class="profile-button copy-contact" type="button" data-copy="{{ site.wechat_username }}">Copy WeChat</button>
-                <a class="profile-button primary" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub</a>
-            </div>
-        </section>
-    </div>
+    {% if site.posts.size > 0 %}
+    <section class="academic-width academic-section" id="notes" aria-labelledby="notes-heading">
+        <div class="section-heading-row">
+            <h2 id="notes-heading">Latest Writing</h2>
+            <a href="{{ '/blog/' | relative_url }}">All posts <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="writing-list">
+            {% for post in site.posts limit:3 %}
+            <li>
+                <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+                <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
 </main>
+<script src="{{ '/js/academic-home.js?v=1' | relative_url }}" defer></script>
