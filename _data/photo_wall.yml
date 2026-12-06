@@ -1,23 +1,115 @@
-- image: train-window
-  caption: Through the train window
-  alt: A yellow drink by a train window, with tracks and overhead wires outside
+- inset: 12
+  photos:
+    - image: your-name
+      caption: Your Name. (anime)
+      alt: A comet trails across the evening sky
+      width: 170
+      turn: -5
+      preview_width: 360
+      preview_height: 203
+    - image: red-portrait
+      alt: Illustrated close-up of a red-haired character with a golden eye
+      width: 127
+      turn: 5
+      offset: -5
+      preview_width: 306
+      preview_height: 460
+    - image: station
+      alt: An animated character wearing a red ribbon stands by a railing
+      width: 157
+      turn: -3
+      offset: 5
+      preview_width: 360
+      preview_height: 203
 
-- image: swans
-  caption: Ripples and reflections
-  alt: Two black swans on rippling water lit by the sun
+- inset: 36
+  photos:
+    - image: swans
+      alt: Black swans on sunlit water
+      width: 163
+      turn: 4
+      preview_width: 360
+      preview_height: 270
+    - image: scarf
+      alt: A smiling animated character wearing a red scarf
+      width: 138
+      turn: -5
+      offset: 4
+      preview_width: 360
+      preview_height: 360
+    - image: eighty-six
+      caption: 86 Eighty-Six (anime)
+      alt: Characters silhouetted against clouds
+      width: 167
+      turn: 2
+      preview_width: 360
+      preview_height: 173
 
-- image: running-track
-  caption: A day at the track
-  alt: A runner on a red outdoor track under a clear blue sky
+- inset: 0
+  photos:
+    - image: meadow
+      alt: Two illustrated characters resting in a meadow
+      width: 135
+      turn: -2
+      offset: 3
+      preview_width: 291
+      preview_height: 460
+    - image: dandelion
+      alt: An animated character holding a dandelion under a blue sky
+      width: 164
+      turn: 4
+      preview_width: 360
+      preview_height: 225
+    - image: cinema
+      alt: The title of Your Name projected on a cinema screen
+      width: 157
+      turn: -3
+      offset: 3
+      preview_width: 360
+      preview_height: 270
 
-- image: calligraphy
-  caption: Calligraphy practice
-  alt: A line of handwritten Chinese characters in black ink on paper
+- inset: 28
+  photos:
+    - image: train-window
+      alt: A yellow drink by a train window overlooking the tracks
+      width: 165
+      turn: 5
+      preview_width: 360
+      preview_height: 270
+    - image: sunset
+      alt: Three illustrated characters together at sunset
+      width: 129
+      turn: -4
+      offset: -4
+      preview_width: 336
+      preview_height: 460
+    - image: street
+      alt: A smiling animated character flashing a peace sign outdoors
+      width: 155
+      turn: 2
+      preview_width: 360
+      preview_height: 203
 
-- image: your-name
-  caption: Your Name. (anime)
-  alt: A scene from Your Name showing a comet streaking across a sunset sky
-
-- image: eighty-six
-  caption: 86 Eighty-Six (anime)
-  alt: Characters from 86 Eighty-Six standing with their backs to the viewer under a cloudy sky
+- inset: 17
+  photos:
+    - image: blond-portrait
+      alt: A blond animated character against a blue sky
+      width: 143
+      turn: -4
+      offset: 2
+      preview_width: 360
+      preview_height: 360
+    - image: sketch
+      alt: A loose illustration of two characters together
+      width: 153
+      turn: 5
+      offset: -4
+      preview_width: 360
+      preview_height: 360
+    - image: new-photo
+      alt: Two animated characters pause near a black cat in a sunlit park
+      width: 159
+      turn: -3
+      offset: 2
+      preview_width: 360
+      preview_height: 201

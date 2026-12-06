@@ -102,20 +102,22 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
 
     <section class="academic-width academic-section" id="interests" aria-labelledby="interests-heading">
         <h2 id="interests-heading">Outside the Lab</h2>
-        <p class="personal-interests">I enjoy photography, practicing Chinese calligraphy, running, and watching a lot of anime.</p>
+        <p class="personal-interests">I enjoy photography, practicing Chinese calligraphy, and running. I also watch a lot of anime.</p>
 
-        <ul class="photo-wall" aria-label="Photo wall">
-            {% for photo in site.data.photo_wall %}
-            <li>
-                <figure>
-                    <a class="photo-tile" href="{{ '/img/photo-wall/' | append: photo.image | append: '.webp' | relative_url }}" data-photo data-caption="{{ photo.caption | escape }}">
-                        <img src="{{ '/img/photo-wall/' | append: photo.image | append: '-preview.webp' | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
+        <div class="photo-wall" role="group" aria-label="Photo wall">
+            {% for column in site.data.photo_wall %}
+            <ul class="photo-column" style="--inset: {{ column.inset }}px">
+                {% for photo in column.photos %}
+                {% assign photo_path = '/img/photo-wall/' | append: photo.image | relative_url %}
+                <li class="photo-tile" style="--turn: {{ photo.turn }}deg; --photo-width: {{ photo.width }}px; --offset: {{ photo.offset | default: 0 }}px">
+                    <a href="{{ photo_path }}.webp" data-photo data-caption="{{ photo.caption | default: photo.alt | escape }}">
+                        <img src="{{ photo_path }}-preview.webp" width="{{ photo.preview_width }}" height="{{ photo.preview_height }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
                     </a>
-                    <figcaption>{{ photo.caption | escape }}</figcaption>
-                </figure>
-            </li>
+                </li>
+                {% endfor %}
+            </ul>
             {% endfor %}
-        </ul>
+        </div>
 
         <dialog class="photo-viewer" aria-label="Photo viewer">
             <header class="photo-viewer-toolbar">

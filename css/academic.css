@@ -107,7 +107,6 @@ a:hover {
 }
 
 .home-intro {
-    background: var(--wash);
     border-bottom: 1px solid var(--line);
     padding-block: 48px;
 }
@@ -442,42 +441,58 @@ a:hover {
 
 .personal-interests {
     color: var(--text);
-    margin: 0 0 20px;
+    margin: 0 0 23px;
 }
 
 .photo-wall {
+    background: #f3f7f9;
+    border-radius: 8px;
     display: grid;
-    gap: 18px 14px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    isolation: isolate;
+    padding: 24px 18px;
 }
 
-.photo-wall figure,
+.photo-column {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: var(--inset) 0 0;
+}
+
 .photo-viewer figure {
     margin: 0;
 }
 
 .photo-tile {
-    aspect-ratio: 4 / 3;
-    background: var(--wash);
-    border-radius: 6px;
+    background: #fff;
+    border: 4px solid #fff;
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgb(27 44 60 / 16%), 0 5px 10px rgb(27 44 60 / 9%);
+    max-width: 88%;
+    position: relative;
+    transform: translateX(var(--offset)) rotate(var(--turn));
+    width: var(--photo-width);
+}
+
+.photo-tile a,
+.photo-tile img {
     display: block;
-    overflow: hidden;
 }
 
 .photo-tile img {
-    display: block;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
     width: 100%;
 }
 
-.photo-wall figcaption {
-    color: var(--muted);
-    font-size: 15px;
-    margin-top: 5px;
+.photo-tile:hover,
+.photo-tile:focus-within {
+    box-shadow: 0 4px 13px rgb(27 44 60 / 22%);
+    transform: translateX(var(--offset)) rotate(0) scale(1.035);
+    z-index: 1;
 }
 
 .photo-viewer {
@@ -554,6 +569,10 @@ a:hover {
 
     .intro-grid {
         animation: intro-enter 380ms ease-out both;
+    }
+
+    .photo-tile {
+        transition: transform 180ms ease, box-shadow 180ms ease;
     }
 
     @keyframes intro-enter {
@@ -643,7 +662,8 @@ a:hover {
     }
 
     .photo-wall {
-        gap: 14px 10px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 16px;
+        padding-inline: 10px;
     }
 }
