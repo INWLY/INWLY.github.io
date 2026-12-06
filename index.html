@@ -7,13 +7,13 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
     <section class="home-intro" id="about" aria-labelledby="profile-name">
         <div class="academic-width intro-grid">
             <div class="intro-bio">
-                <p class="intro-affiliation">IIP-HCI Lab <span aria-hidden="true">/</span> Anhui University</p>
-                <h1 id="profile-name">{{ site.author_name }} <span lang="zh-Hans">{{ site.author_name_zh }}</span></h1>
-                <p>I am a <strong>Ph.D. student</strong> at the <strong>IIP-HCI Lab</strong>, Anhui University. My research focuses on <strong>brain-computer interfaces</strong> and <strong>EEG signal processing</strong>, with an emphasis on decoding EEG signals in text space.</p>
-                <p>My earlier research focused on restoring degraded images of ancient Chinese characters while preserving fine stroke details.</p>
+                <p class="intro-affiliation" data-reveal>IIP-HCI Lab <span aria-hidden="true">/</span> Anhui University</p>
+                <h1 id="profile-name" data-reveal="1">{{ site.author_name }} <span lang="zh-Hans">{{ site.author_name_zh }}</span></h1>
+                <p data-reveal="2" data-reveal-lines>I am a <strong>Ph.D. student</strong> at the <strong>IIP-HCI Lab</strong>, Anhui University. My research focuses on <strong>brain-computer interfaces</strong> and <strong>EEG signal processing</strong>, with an emphasis on decoding EEG signals in text space.</p>
+                <p data-reveal="3" data-reveal-lines>My earlier research focused on restoring degraded images of ancient Chinese characters while preserving fine stroke details.</p>
             </div>
 
-            <div class="intro-profile">
+            <div class="intro-profile" data-reveal="2">
                 <img class="intro-portrait" src="{{ site.sidebar-avatar | escape }}" width="384" height="384" alt="{{ site.github_username }}'s GitHub avatar">
                 <div id="contact" class="intro-contacts" role="group" aria-label="Contact links">
                     <button class="contact-link" type="button" data-copy="{{ site.email }}" data-label="Email address" aria-label="Copy email address: {{ site.email }}">
@@ -38,17 +38,17 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
     </section>
 
     <section class="academic-width academic-section" id="directions" aria-labelledby="research-heading">
-        <h2 id="research-heading">Research Interests</h2>
+        <h2 id="research-heading" data-reveal>Research Interests</h2>
         <dl class="research-interests">
-            <div>
+            <div data-reveal="1">
                 <dt>EEG-to-text decoding</dt>
                 <dd>Connecting neural activity to interpretable language representations for brain-computer interfaces.</dd>
             </div>
-            <div>
+            <div data-reveal="2">
                 <dt>EEG signal processing</dt>
                 <dd>Learning robust representations from noisy, time-varying EEG signals and building tools for reproducible analysis.</dd>
             </div>
-            <div>
+            <div data-reveal="3">
                 <dt>Ancient Chinese scripts</dt>
                 <dd>My earlier research focused on ancient Chinese character image restoration and generation, with particular attention to preserving fine stroke details.</dd>
             </div>
@@ -56,17 +56,17 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
     </section>
 
     <section class="academic-width academic-section" id="publications" aria-labelledby="publications-heading">
-        <h2 id="publications-heading">Publications</h2>
+        <h2 id="publications-heading" data-reveal>Publications</h2>
         {% for paper in site.data.publications %}
         <article class="paper">
-            <p class="paper-venue">{{ paper.venue | escape }}</p>
+            <p class="paper-venue" data-reveal>{{ paper.venue | escape }}</p>
             {% if paper.figure %}
             {% assign figure_url = paper.figure.path | relative_url %}
             <a class="paper-figure" href="{{ figure_url }}" aria-label="View full figure for {{ paper.title | escape }}">
                 <img src="{{ figure_url }}" width="{{ paper.figure.width }}" height="{{ paper.figure.height }}" alt="{{ paper.figure.alt | escape }}" loading="lazy" decoding="async">
             </a>
             {% endif %}
-            <div class="paper-copy">
+            <div class="paper-copy" data-reveal="1">
                 <h3><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
                 <p class="paper-authors">
                     {% for author in paper.authors -%}
@@ -86,12 +86,12 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
     {% if site.posts.size > 0 %}
     <section class="academic-width academic-section" id="notes" aria-labelledby="notes-heading">
         <div class="section-heading-row">
-            <h2 id="notes-heading">Latest Writing</h2>
+            <h2 id="notes-heading" data-reveal>Latest Writing</h2>
             <a href="{{ '/blog/' | relative_url }}">All posts <span aria-hidden="true">&rarr;</span></a>
         </div>
         <ul class="writing-list">
             {% for post in site.posts limit:3 %}
-            <li>
+            <li data-reveal="1">
                 <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
                 <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
             </li>
@@ -101,8 +101,8 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
     {% endif %}
 
     <section class="academic-width academic-section" id="interests" aria-labelledby="interests-heading">
-        <h2 id="interests-heading">Outside the Lab</h2>
-        <p class="personal-interests">I enjoy photography, practicing Chinese calligraphy, and running. I also watch a lot of anime.</p>
+        <h2 id="interests-heading" data-reveal>Outside the Lab</h2>
+        <p class="personal-interests" data-reveal="1" data-reveal-lines>I enjoy photography, practicing Chinese calligraphy, and running. I also watch a lot of anime.</p>
 
         <div class="photo-wall" role="group" aria-label="Photo wall">
             {% for column in site.data.photo_wall %}
@@ -119,7 +119,7 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
             {% endfor %}
         </div>
 
-        <dialog class="photo-viewer" aria-label="Photo viewer">
+        <dialog class="photo-viewer" aria-label="Photo viewer" data-lenis-prevent>
             <header class="photo-viewer-toolbar">
                 <button type="button" data-photo-previous aria-label="Previous photo" title="Previous photo">&larr;</button>
                 <button type="button" data-photo-next aria-label="Next photo" title="Next photo">&rarr;</button>
@@ -132,3 +132,4 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
     </section>
 </main>
 <script src="{{ '/js/academic-home.js?v=4' | relative_url }}" defer></script>
+<script type="module" src="{{ '/js/home-motion.js?v=1' | relative_url }}"></script>

@@ -558,28 +558,16 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    html {
+    html:not(.motion-off) {
         scroll-behavior: smooth;
     }
 
-    .intro-grid {
-        animation: intro-enter 380ms ease-out both;
+    .reveal-pending:not(:focus-within) {
+        opacity: 0;
     }
 
     .photo-tile {
         transition: transform 180ms ease, box-shadow 180ms ease;
-    }
-
-    @keyframes intro-enter {
-        from {
-            opacity: 0.65;
-            transform: translateY(5px);
-        }
-
-        to {
-            opacity: 1;
-            transform: none;
-        }
     }
 }
 

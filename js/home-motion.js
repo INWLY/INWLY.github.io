@@ -1,0 +1,141 @@
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+const platform = navigator.userAgentData?.platform || navigator.platform;
+const disabled = new URLSearchParams(window.location.search).has("noanim");
+if (disabled) document.documentElement.classList.add("motion-off");
+
+function revealLines(element, delay) {
+    // Keep the existing inline markup and wrapping while measuring visual rows.
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+    const words = [];
+    const replacements = textNodes.map((node) => {
+        const fragment = document.createDocumentFragment();
+        const nodes = node.data.split(/(\s+)/).filter(Boolean).map((part) => {
+            if (/^\s+$/.test(part)) return document.createTextNode(part);
+            const word = document.createElement("span");
+            word.textContent = part;
+            words.push(word);
+            return word;
+        });
+        fragment.append(...nodes);
+        node.replaceWith(fragment);
+        return { node, nodes };
+    });
+
+    const rows = new Map();
+    const animations = words.map((word) => {
+        // offsetTop groups inline words on a row without rounding transformed viewport positions.
+        const row = word.offsetTop;
+        if (!rows.has(row)) rows.set(row, rows.size);
+        return word.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: 430,
+            delay: delay + Math.min(rows.get(row), 5) * 55,
+            easing: "ease-out",
+            fill: "backwards"
+        });
+    });
+
+    Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+        replacements.forEach(({ node, nodes }) => {
+            if (!nodes.length) return;
+            nodes[0].replaceWith(node);
+            nodes.slice(1).forEach((part) => part.remove());
+        });
+    });
+
+    return animations;
+}
+
+function setupReveals() {
+    const targets = document.querySelectorAll("[data-reveal]");
+    const active = new Set();
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+            if (!isIntersecting) return;
+            observer.unobserve(target);
+            target.classList.remove("reveal-pending");
+            if (reducedMotion.matches || target.matches(":focus-within")) return;
+
+            const delay = (Number(target.dataset.reveal) || 0) * 55;
+            const byLine = target.hasAttribute("data-reveal-lines");
+            const animations = byLine ? revealLines(target, delay) : [];
+            animations.push(target.animate([
+                { opacity: byLine ? 1 : 0, transform: "translateY(11px)" },
+                { opacity: 1, transform: "none" }
+            ], {
+                duration: 570,
+                delay,
+                easing: "cubic-bezier(0.18, 0.78, 0.25, 1)",
+                fill: "backwards"
+            }));
+            animations.forEach((animation) => {
+                active.add(animation);
+                animation.finished.then(
+                    () => active.delete(animation),
+                    () => active.delete(animation)
+                );
+            });
+        });
+    }, { threshold: 0.06 });
+
+    targets.forEach((target) => {
+        target.classList.add("reveal-pending");
+        observer.observe(target);
+    });
+
+    reducedMotion.addEventListener("change", () => {
+        if (!reducedMotion.matches) return;
+        observer.disconnect();
+        targets.forEach((target) => target.classList.remove("reveal-pending"));
+        active.forEach((animation) => animation.cancel());
+    });
+}
+
+async function setupSmoothWheel() {
+    const { default: Lenis } = await import("https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.mjs");
+    if (reducedMotion.matches || !finePointer.matches) return;
+
+    const lenis = new Lenis({
+        autoRaf: true,
+        lerp: 0.21,
+        wheelMultiplier: 0.95,
+        stopInertiaOnNavigate: true
+    });
+    function releaseAnchor(event) {
+        const link = event.target.closest("a[href]");
+        if (!link || !link.hash) return;
+        if (link.origin === location.origin && link.pathname === location.pathname) lenis.reset();
+    }
+    document.addEventListener("click", releaseAnchor, true);
+
+    const viewer = document.querySelector(".photo-viewer");
+    const dialogObserver = new MutationObserver(() => {
+        if (viewer.open) lenis.stop();
+        else lenis.start();
+    });
+    dialogObserver.observe(viewer, { attributes: true, attributeFilter: ["open"] });
+    if (viewer.open) lenis.stop();
+
+    function disableSmoothing() {
+        if (!reducedMotion.matches && finePointer.matches) return;
+        dialogObserver.disconnect();
+        document.removeEventListener("click", releaseAnchor, true);
+        lenis.destroy();
+        reducedMotion.removeEventListener("change", disableSmoothing);
+        finePointer.removeEventListener("change", disableSmoothing);
+    }
+    reducedMotion.addEventListener("change", disableSmoothing);
+    finePointer.addEventListener("change", disableSmoothing);
+}
+
+if (!disabled && !reducedMotion.matches) {
+    if ("IntersectionObserver" in window && "animate" in Element.prototype) setupReveals();
+    if (finePointer.matches && !/^Win/i.test(platform)) {
+        setupSmoothWheel().catch(() => {
+            // Native scrolling remains available if the optional library cannot load.
+        });
+    }
+}
