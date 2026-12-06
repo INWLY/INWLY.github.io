@@ -14,7 +14,7 @@ github_repo: "https://github.com/INWLY" # you code repository
 # Sidebar settings
 sidebar: true                           # whether or not using Sidebar.
 sidebar-about-description: "BCI, EEG, and earlier character restoration research."
-sidebar-avatar: https://github.com/INWLY.png?size=160      # use GitHub avatar so profile image stays in sync
+sidebar-avatar: https://github.com/INWLY.png?size=384      # use GitHub avatar so profile image stays in sync
 avatar-icon: https://github.com/INWLY.png?size=192&v=20260902  # use avatar as the browser tab icon
 
 
