@@ -1,6 +1,5 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-const platform = navigator.userAgentData?.platform || navigator.platform;
 const disabled = new URLSearchParams(window.location.search).has("noanim");
 if (disabled) document.documentElement.classList.add("motion-off");
 
@@ -145,7 +144,7 @@ async function setupSmoothWheel() {
 
 if (!disabled && !reducedMotion.matches) {
     if ("IntersectionObserver" in window && "animate" in Element.prototype) setupReveals();
-    if (finePointer.matches && !/^Win/i.test(platform)) {
+    if (finePointer.matches) {
         setupSmoothWheel().catch(() => {
             // Native scrolling remains available if the optional library cannot load.
         });
