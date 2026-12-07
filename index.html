@@ -62,7 +62,7 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
             <p class="paper-venue" data-reveal>{{ paper.venue | escape }}</p>
             {% if paper.figure %}
             {% assign figure_url = paper.figure.path | relative_url %}
-            <a class="paper-figure" href="{{ figure_url }}" aria-label="View full figure for {{ paper.title | escape }}">
+            <a class="paper-figure" href="{{ figure_url }}" aria-label="View full figure for {{ paper.title | escape }}" data-reveal="1" data-reveal-image>
                 <img src="{{ figure_url }}" width="{{ paper.figure.width }}" height="{{ paper.figure.height }}" alt="{{ paper.figure.alt | escape }}" loading="lazy" decoding="async">
             </a>
             {% endif %}
@@ -106,10 +106,11 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
 
         <div class="photo-wall" role="group" aria-label="Photo wall">
             {% for column in site.data.photo_wall %}
+            {% assign column_delay = forloop.index0 %}
             <ul class="photo-column" style="--inset: {{ column.inset }}px">
                 {% for photo in column.photos %}
                 {% assign photo_path = '/img/photo-wall/' | append: photo.image | relative_url %}
-                <li class="photo-tile" style="--turn: {{ photo.turn }}deg; --photo-width: {{ photo.width }}px; --offset: {{ photo.offset | default: 0 }}px">
+                <li class="photo-tile" style="--turn: {{ photo.turn }}deg; --photo-width: {{ photo.width }}px; --offset: {{ photo.offset | default: 0 }}px" data-reveal="{{ column_delay }}" data-reveal-image>
                     <a href="{{ photo_path }}.webp" data-photo>
                         <img src="{{ photo_path }}-preview.webp" width="{{ photo.preview_width }}" height="{{ photo.preview_height }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
                     </a>
@@ -132,4 +133,4 @@ description: "Wentao Ruan | Ph.D. student at IIP-HCI Lab, Anhui University"
     </section>
 </main>
 <script src="{{ '/js/academic-home.js?v=4' | relative_url }}" defer></script>
-<script type="module" src="{{ '/js/home-motion.js?v=3' | relative_url }}"></script>
+<script type="module" src="{{ '/js/home-motion.js?v=4' | relative_url }}"></script>

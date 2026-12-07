@@ -58,11 +58,13 @@ function setupReveals() {
             if (reducedMotion.matches || target.matches(":focus-within")) return;
 
             const delay = (Number(target.dataset.reveal) || 0) * 55;
+            const rise = target.hasAttribute("data-reveal-image") ? 18 : 11;
             const lines = target.hasAttribute("data-reveal-lines") ? revealLines(target, delay) : null;
             const animations = lines?.animations || [];
+            // Animate translation separately from the photo tile's rotation and hover transform.
             animations.push(target.animate([
-                { opacity: lines ? 1 : 0, transform: "translateY(11px)" },
-                { opacity: 1, transform: "none" }
+                { opacity: lines ? 1 : 0, translate: `0 ${rise}px` },
+                { opacity: 1, translate: "0 0" }
             ], {
                 duration: 570,
                 delay,
