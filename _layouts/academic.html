@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ page.lang | default: 'en' }}">
 {% include head.html %}
 <body class="academic-site">
     {% assign home_url = '/' | relative_url %}
+    {% assign blog_url = '/blog/' | relative_url %}
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="academic-header" id="top">
         <div class="academic-width header-inner">
             <a class="academic-brand" href="{{ home_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title }}</a>
             <nav aria-label="Main navigation">
-                <a href="{{ home_url }}#directions">Research</a>
-                <a href="{{ home_url }}#publications">Publications</a>
-                <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Blog</a>
+                <a href="{{ blog_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Blog</a>
             </nav>
         </div>
     </header>
@@ -21,6 +20,6 @@
         <span>&copy; {{ site.time | date: '%Y' }} {{ site.author_name }}</span>
         <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
     </footer>
-    {% include service-worker.html %}
+    <script type="module" src="{{ '/js/site-motion.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

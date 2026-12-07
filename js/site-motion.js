@@ -50,18 +50,22 @@ function revealLines(element, delay) {
 
 function setupReveals() {
     const targets = document.querySelectorAll("[data-reveal]");
+    if (!targets.length) return;
+
+    const replay = document.querySelector("[data-reveal-replay]") !== null;
     const active = new Map();
+
     const entrance = new IntersectionObserver((entries) => {
         entries.forEach(({ target, isIntersecting }) => {
             if (!isIntersecting || !target.classList.contains("reveal-pending")) return;
             target.classList.remove("reveal-pending");
+            if (!replay) entrance.unobserve(target);
             if (reducedMotion.matches || target.matches(":focus-within")) return;
 
             const delay = (Number(target.dataset.reveal) || 0) * 55;
             const rise = target.hasAttribute("data-reveal-image") ? 18 : 11;
             const lines = target.hasAttribute("data-reveal-lines") ? revealLines(target, delay) : null;
             const animations = lines?.animations || [];
-            // Animate translation separately from the photo tile's rotation and hover transform.
             animations.push(target.animate([
                 { opacity: lines ? 1 : 0, translate: `0 ${rise}px` },
                 { opacity: 1, translate: "0 0" }
@@ -71,11 +75,13 @@ function setupReveals() {
                 easing: "cubic-bezier(0.18, 0.78, 0.25, 1)",
                 fill: "backwards"
             }));
+
             function reset() {
                 active.delete(target);
                 lines?.restore();
                 animations.forEach((animation) => animation.cancel());
             }
+
             active.set(target, reset);
             Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
                 if (active.get(target) === reset) reset();
@@ -83,25 +89,24 @@ function setupReveals() {
         });
     });
 
-    // Clear the full viewport plus the animation's travel before arming a replay.
-    const exit = new IntersectionObserver((entries) => {
+    const exit = replay ? new IntersectionObserver((entries) => {
         entries.forEach(({ target, isIntersecting }) => {
             if (isIntersecting || reducedMotion.matches) return;
             active.get(target)?.();
             target.classList.add("reveal-pending");
         });
-    }, { rootMargin: "24px 0px" });
+    }, { rootMargin: "24px 0px" }) : null;
 
     targets.forEach((target) => {
         target.classList.add("reveal-pending");
         entrance.observe(target);
-        exit.observe(target);
+        if (exit) exit.observe(target);
     });
 
     reducedMotion.addEventListener("change", () => {
         if (!reducedMotion.matches) return;
         entrance.disconnect();
-        exit.disconnect();
+        exit?.disconnect();
         targets.forEach((target) => target.classList.remove("reveal-pending"));
         active.forEach((reset) => reset());
     });
@@ -117,25 +122,43 @@ async function setupSmoothWheel() {
         wheelMultiplier: 0.95,
         stopInertiaOnNavigate: true
     });
-    function releaseAnchor(event) {
+
+    function handleAnchorClick(event) {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const link = event.target.closest("a[href]");
         if (!link || !link.hash) return;
-        if (link.origin === location.origin && link.pathname === location.pathname) lenis.reset();
+        if (link.origin !== location.origin || link.pathname !== location.pathname) return;
+
+        const id = decodeURIComponent(link.hash.slice(1));
+        const target = id ? document.getElementById(id) : null;
+        if (!target) return;
+
+        event.preventDefault();
+        const offset = id === "top" ? 0 : -20;
+        lenis.scrollTo(target, { offset, duration: 0.8 });
+        if (id !== "top") {
+            history.pushState(null, "", "#" + encodeURIComponent(id));
+        } else if (location.hash) {
+            history.pushState(null, "", location.pathname + location.search);
+        }
     }
-    document.addEventListener("click", releaseAnchor, true);
+    document.addEventListener("click", handleAnchorClick);
 
     const viewer = document.querySelector(".photo-viewer");
-    const dialogObserver = new MutationObserver(() => {
+    let dialogObserver = null;
+    if (viewer) {
+        dialogObserver = new MutationObserver(() => {
+            if (viewer.open) lenis.stop();
+            else lenis.start();
+        });
+        dialogObserver.observe(viewer, { attributes: true, attributeFilter: ["open"] });
         if (viewer.open) lenis.stop();
-        else lenis.start();
-    });
-    dialogObserver.observe(viewer, { attributes: true, attributeFilter: ["open"] });
-    if (viewer.open) lenis.stop();
+    }
 
     function disableSmoothing() {
         if (!reducedMotion.matches && finePointer.matches) return;
-        dialogObserver.disconnect();
-        document.removeEventListener("click", releaseAnchor, true);
+        dialogObserver?.disconnect();
+        document.removeEventListener("click", handleAnchorClick);
         lenis.destroy();
         reducedMotion.removeEventListener("change", disableSmoothing);
         finePointer.removeEventListener("change", disableSmoothing);

@@ -6,20 +6,34 @@ permalink: /blog/
 ---
 
 <main class="academic-width academic-blog" id="main-content">
-    <h1>Blog</h1>
+    <div class="blog-heading-row" data-reveal>
+        <h1 data-i18n-zh="博客" data-i18n-en="Blog">Blog</h1>
+        <div class="lang-switch" data-lang-switch data-default-lang="en" role="group" aria-label="Language switch">
+            <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
+    </div>
     {% if site.posts.size > 0 %}
     <ul class="writing-list">
         {% for post in site.posts %}
-        <li>
-            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
-            <div>
-                <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-                {% if post.subtitle %}<p>{{ post.subtitle | escape }}</p>{% endif %}
+        {% assign post_title_zh = post.title_zh | default: post.title %}
+        {% assign post_title_en = post.title_en | default: post.title %}
+        {% assign post_subtitle_zh = post.subtitle_zh | default: post.subtitle %}
+        {% assign post_subtitle_en = post.subtitle_en | default: post.subtitle %}
+        <li data-reveal="{{ forloop.index0 | at_most: 4 }}">
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}" data-i18n-zh="{{ post.date | date: '%Y 年 %-m 月 %-d 日' }}" data-i18n-en="{{ post.date | date: '%b %-d, %Y' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+            <div class="writing-item-body">
+                <a class="writing-item-link" href="{{ post.url | relative_url }}" data-i18n-zh="{{ post_title_zh | escape }}" data-i18n-en="{{ post_title_en | escape }}">{{ post_title_en | escape }}</a>
+                {% if post.subtitle or post.subtitle_zh or post.subtitle_en %}
+                <p data-i18n-zh="{{ post_subtitle_zh | escape }}" data-i18n-en="{{ post_subtitle_en | escape }}">{{ post_subtitle_en | escape }}</p>
+                {% endif %}
             </div>
+            <span class="row-arrow" aria-hidden="true">&rarr;</span>
         </li>
         {% endfor %}
     </ul>
     {% else %}
-    <p>No posts yet.</p>
+    <p data-i18n-zh="暂时还没有文章。" data-i18n-en="No posts yet.">No posts yet.</p>
     {% endif %}
 </main>
+<script src="{{ '/js/blog-lang.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
