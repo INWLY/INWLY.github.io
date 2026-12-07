@@ -3,112 +3,145 @@ const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 const disabled = new URLSearchParams(window.location.search).has("noanim");
 if (disabled) document.documentElement.classList.add("motion-off");
 
-function revealLines(element, delay) {
-    // Keep the existing inline markup and wrapping while measuring visual rows.
+const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+function splitLinesOnce(element) {
+    if (element.classList.contains("has-split-lines")) return;
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     const textNodes = [];
     while (walker.nextNode()) textNodes.push(walker.currentNode);
 
     const words = [];
-    const replacements = textNodes.map((node) => {
+    textNodes.forEach((node) => {
+        if (!node.data.trim()) return;
         const fragment = document.createDocumentFragment();
-        const nodes = node.data.split(/(\s+)/).filter(Boolean).map((part) => {
-            if (/^\s+$/.test(part)) return document.createTextNode(part);
-            const word = document.createElement("span");
-            word.textContent = part;
-            words.push(word);
-            return word;
+        node.data.split(/(\s+)/).filter(Boolean).forEach((part) => {
+            if (/^\s+$/.test(part)) {
+                fragment.append(document.createTextNode(part));
+                return;
+            }
+            const span = document.createElement("span");
+            span.className = "split-word";
+            span.textContent = part;
+            words.push(span);
+            fragment.append(span);
         });
-        fragment.append(...nodes);
         node.replaceWith(fragment);
-        return { node, nodes };
     });
 
+    element.classList.add("has-split-lines");
+    measureLineDelays(element);
+}
+
+function measureLineDelays(element) {
+    const words = element.querySelectorAll(".split-word");
     const rows = new Map();
-    const animations = words.map((word) => {
-        // offsetTop groups inline words on a row without rounding transformed viewport positions.
+    words.forEach((word) => {
         const row = word.offsetTop;
         if (!rows.has(row)) rows.set(row, rows.size);
-        return word.animate([{ opacity: 0 }, { opacity: 1 }], {
-            duration: 430,
-            delay: delay + Math.min(rows.get(row), 5) * 55,
-            easing: "ease-out",
-            fill: "backwards"
-        });
+        const delay = Math.min(rows.get(row), 6) * 60;
+        word.style.setProperty("--line-delay", `${delay}ms`);
     });
+}
 
-    function restore() {
-        replacements.forEach(({ node, nodes }) => {
-            if (!nodes.length) return;
-            nodes[0].replaceWith(node);
-            nodes.slice(1).forEach((part) => part.remove());
-        });
-    }
-
-    return { animations, restore };
+function tagPostBlocks() {
+    const blocks = document.querySelectorAll(
+        ".post-content [data-lang] > :is(p, h2, h3, blockquote, ul, ol, pre), .post-content > :is(p, h2, h3, blockquote, ul, ol, pre)"
+    );
+    blocks.forEach((block, index) => {
+        if (!block.hasAttribute("data-reveal")) {
+            block.setAttribute("data-reveal", String(index % 2));
+        }
+    });
 }
 
 function setupReveals() {
-    const targets = document.querySelectorAll("[data-reveal]");
+    tagPostBlocks();
+
+    const targets = Array.from(document.querySelectorAll("[data-reveal]"));
     if (!targets.length) return;
 
-    const replay = document.querySelector("[data-reveal-replay]") !== null;
-    const active = new Map();
+    const lineTargets = targets.filter((el) => el.hasAttribute("data-reveal-lines"));
+    lineTargets.forEach(splitLinesOnce);
 
-    const entrance = new IntersectionObserver((entries) => {
-        entries.forEach(({ target, isIntersecting }) => {
-            if (!isIntersecting || !target.classList.contains("reveal-pending")) return;
-            target.classList.remove("reveal-pending");
-            if (!replay) entrance.unobserve(target);
-            if (reducedMotion.matches || target.matches(":focus-within")) return;
-
-            const delay = (Number(target.dataset.reveal) || 0) * 55;
-            const rise = target.hasAttribute("data-reveal-image") ? 18 : 11;
-            const lines = target.hasAttribute("data-reveal-lines") ? revealLines(target, delay) : null;
-            const animations = lines?.animations || [];
-            animations.push(target.animate([
-                { opacity: lines ? 1 : 0, translate: `0 ${rise}px` },
-                { opacity: 1, translate: "0 0" }
-            ], {
-                duration: 570,
-                delay,
-                easing: "cubic-bezier(0.18, 0.78, 0.25, 1)",
-                fill: "backwards"
-            }));
-
-            function reset() {
-                active.delete(target);
-                lines?.restore();
-                animations.forEach((animation) => animation.cancel());
-            }
-
-            active.set(target, reset);
-            Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
-                if (active.get(target) === reset) reset();
-            });
-        });
+    targets.forEach((el) => {
+        const step = Math.min(Number(el.dataset.reveal) || 0, 4);
+        el.style.setProperty("--reveal-delay", `${step * 35}ms`);
     });
 
+    document.documentElement.classList.add("motion-ready");
+
+    const replay = document.querySelector("[data-reveal-replay]") !== null
+        || document.querySelector(".academic-blog") !== null;
+
+    const entrance = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            el.classList.remove("is-hiding", "reveal-exit-top");
+            el.classList.add("is-revealed");
+            if (!replay) entrance.unobserve(el);
+        });
+    }, { threshold: 0.04 });
+
     const exit = replay ? new IntersectionObserver((entries) => {
-        entries.forEach(({ target, isIntersecting }) => {
-            if (isIntersecting || reducedMotion.matches) return;
-            active.get(target)?.();
-            target.classList.add("reveal-pending");
+        entries.forEach((entry) => {
+            if (entry.isIntersecting || reducedMotion.matches) return;
+            const el = entry.target;
+            if (!el.classList.contains("is-revealed")) return;
+            // Ignore hidden bilingual blocks that have no rendered box.
+            const rect = entry.boundingClientRect;
+            if (rect.width === 0 && rect.height === 0) return;
+
+            el.classList.remove("is-revealed");
+            el.classList.add("is-hiding");
+            el.classList.toggle("reveal-exit-top", rect.bottom < 0);
         });
     }, { rootMargin: "24px 0px" }) : null;
 
-    targets.forEach((target) => {
-        target.classList.add("reveal-pending");
-        entrance.observe(target);
-        if (exit) exit.observe(target);
+    requestAnimationFrame(() => {
+        targets.forEach((el) => {
+            entrance.observe(el);
+            if (exit) exit.observe(el);
+        });
+    });
+
+    // Recompute visual line rows only when viewport width changes.
+    let lastWidth = window.innerWidth;
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+        if (window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            lineTargets.forEach(measureLineDelays);
+        }, 160);
+    }, { passive: true });
+
+    // Re-sync visible post blocks cleanly when toggling EN / 中文.
+    window.addEventListener("blog:langchange", () => {
+        const visibleBlock = document.querySelector(".post-content [data-lang]:not([hidden])");
+        if (!visibleBlock) return;
+        const blocks = Array.from(visibleBlock.querySelectorAll("[data-reveal]"));
+        blocks.forEach((el) => {
+            el.classList.remove("is-revealed", "is-hiding", "reveal-exit-top");
+        });
+        requestAnimationFrame(() => {
+            blocks.forEach((el) => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.classList.add("is-revealed");
+                }
+            });
+        });
     });
 
     reducedMotion.addEventListener("change", () => {
         if (!reducedMotion.matches) return;
         entrance.disconnect();
         exit?.disconnect();
-        targets.forEach((target) => target.classList.remove("reveal-pending"));
-        active.forEach((reset) => reset());
+        document.documentElement.classList.remove("motion-ready");
+        targets.forEach((el) => el.classList.remove("is-revealed", "is-hiding", "reveal-exit-top"));
     });
 }
 
@@ -118,7 +151,7 @@ async function setupSmoothWheel() {
 
     const lenis = new Lenis({
         autoRaf: true,
-        lerp: 0.21,
+        lerp: 0.11,
         wheelMultiplier: 0.95,
         stopInertiaOnNavigate: true
     });
@@ -135,7 +168,7 @@ async function setupSmoothWheel() {
 
         event.preventDefault();
         const offset = id === "top" ? 0 : -20;
-        lenis.scrollTo(target, { offset, duration: 0.8 });
+        lenis.scrollTo(target, { offset, duration: 0.9, easing: easeOutExpo });
         if (id !== "top") {
             history.pushState(null, "", "#" + encodeURIComponent(id));
         } else if (location.hash) {
@@ -168,7 +201,7 @@ async function setupSmoothWheel() {
 }
 
 if (!disabled && !reducedMotion.matches) {
-    if ("IntersectionObserver" in window && "animate" in Element.prototype) setupReveals();
+    if ("IntersectionObserver" in window) setupReveals();
     if (finePointer.matches) {
         setupSmoothWheel().catch(() => {
             // Native scrolling remains available if the optional library cannot load.
