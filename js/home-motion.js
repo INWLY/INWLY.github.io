@@ -38,32 +38,31 @@ function revealLines(element, delay) {
         });
     });
 
-    Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+    function restore() {
         replacements.forEach(({ node, nodes }) => {
             if (!nodes.length) return;
             nodes[0].replaceWith(node);
             nodes.slice(1).forEach((part) => part.remove());
         });
-    });
+    }
 
-    return animations;
+    return { animations, restore };
 }
 
 function setupReveals() {
     const targets = document.querySelectorAll("[data-reveal]");
-    const active = new Set();
-    const observer = new IntersectionObserver((entries) => {
+    const active = new Map();
+    const entrance = new IntersectionObserver((entries) => {
         entries.forEach(({ target, isIntersecting }) => {
-            if (!isIntersecting) return;
-            observer.unobserve(target);
+            if (!isIntersecting || !target.classList.contains("reveal-pending")) return;
             target.classList.remove("reveal-pending");
             if (reducedMotion.matches || target.matches(":focus-within")) return;
 
             const delay = (Number(target.dataset.reveal) || 0) * 55;
-            const byLine = target.hasAttribute("data-reveal-lines");
-            const animations = byLine ? revealLines(target, delay) : [];
+            const lines = target.hasAttribute("data-reveal-lines") ? revealLines(target, delay) : null;
+            const animations = lines?.animations || [];
             animations.push(target.animate([
-                { opacity: byLine ? 1 : 0, transform: "translateY(11px)" },
+                { opacity: lines ? 1 : 0, transform: "translateY(11px)" },
                 { opacity: 1, transform: "none" }
             ], {
                 duration: 570,
@@ -71,26 +70,39 @@ function setupReveals() {
                 easing: "cubic-bezier(0.18, 0.78, 0.25, 1)",
                 fill: "backwards"
             }));
-            animations.forEach((animation) => {
-                active.add(animation);
-                animation.finished.then(
-                    () => active.delete(animation),
-                    () => active.delete(animation)
-                );
+            function reset() {
+                active.delete(target);
+                lines?.restore();
+                animations.forEach((animation) => animation.cancel());
+            }
+            active.set(target, reset);
+            Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+                if (active.get(target) === reset) reset();
             });
         });
-    }, { threshold: 0.06 });
+    });
+
+    // Clear the full viewport plus the animation's travel before arming a replay.
+    const exit = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+            if (isIntersecting || reducedMotion.matches) return;
+            active.get(target)?.();
+            target.classList.add("reveal-pending");
+        });
+    }, { rootMargin: "24px 0px" });
 
     targets.forEach((target) => {
         target.classList.add("reveal-pending");
-        observer.observe(target);
+        entrance.observe(target);
+        exit.observe(target);
     });
 
     reducedMotion.addEventListener("change", () => {
         if (!reducedMotion.matches) return;
-        observer.disconnect();
+        entrance.disconnect();
+        exit.disconnect();
         targets.forEach((target) => target.classList.remove("reveal-pending"));
-        active.forEach((animation) => animation.cancel());
+        active.forEach((reset) => reset());
     });
 }
 
