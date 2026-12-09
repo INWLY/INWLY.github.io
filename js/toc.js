@@ -8,6 +8,7 @@ if (tocNav) {
     let indicator = null;
     let links = [];
     let targets = [];
+    let currentActive = null;
     let ticking = false;
 
     function ensureIndicator() {
@@ -35,7 +36,9 @@ if (tocNav) {
         indicator.style.opacity = "1";
     }
 
-    function setActive(activeLink) {
+    function setActive(activeLink, force = false) {
+        if (!force && activeLink === currentActive) return;
+        currentActive = activeLink;
         links.forEach((link) => {
             if (link === activeLink) link.setAttribute("aria-current", "location");
             else link.removeAttribute("aria-current");
@@ -69,7 +72,13 @@ if (tocNav) {
         requestAnimationFrame(updateActive);
     }
 
+    function handleResize() {
+        if (currentActive) moveIndicator(currentActive);
+        scheduleUpdate();
+    }
+
     function rebuild() {
+        currentActive = null;
         if (isAuto && list) {
             list.innerHTML = "";
             const activeBlock = document.querySelector(".post-content [data-lang]:not([hidden])")
@@ -114,7 +123,7 @@ if (tocNav) {
     }
 
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
     window.addEventListener("blog:langchange", rebuild);
     rebuild();
 }

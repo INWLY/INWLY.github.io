@@ -151,8 +151,8 @@ async function setupSmoothWheel() {
 
     const lenis = new Lenis({
         autoRaf: true,
-        lerp: 0.11,
-        wheelMultiplier: 0.95,
+        lerp: 0.16,
+        wheelMultiplier: 1.1,
         stopInertiaOnNavigate: true
     });
 

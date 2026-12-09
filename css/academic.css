@@ -1002,7 +1002,6 @@ html.lenis,
     html.motion-ready [data-reveal] {
         opacity: 0;
         translate: 0 22px;
-        will-change: opacity, translate;
         transition:
             opacity var(--reveal-dur) var(--ease-out-expo) var(--reveal-delay, 0ms),
             translate var(--reveal-dur) var(--ease-out-expo) var(--reveal-delay, 0ms);
@@ -1025,7 +1024,6 @@ html.lenis,
     html.motion-ready [data-reveal-image] {
         scale: 0.94;
         translate: 0 38px;
-        will-change: opacity, translate, scale;
         transition:
             opacity var(--reveal-dur) var(--ease-out-expo) var(--reveal-delay, 0ms),
             translate var(--reveal-dur) var(--ease-out-expo) var(--reveal-delay, 0ms),
@@ -1047,7 +1045,6 @@ html.lenis,
     html.motion-ready [data-reveal-lines].has-split-lines {
         opacity: 1;
         translate: none;
-        will-change: auto;
         transition: none;
     }
 
@@ -1055,7 +1052,6 @@ html.lenis,
         display: inline-block;
         opacity: 0;
         transform: translate3d(0, 0.72em, 0);
-        will-change: opacity, transform;
         transition:
             opacity 0.56s var(--ease-out-expo) calc(var(--reveal-delay, 0ms) + var(--line-delay, 0ms)),
             transform 0.64s var(--ease-out-expo) calc(var(--reveal-delay, 0ms) + var(--line-delay, 0ms));
